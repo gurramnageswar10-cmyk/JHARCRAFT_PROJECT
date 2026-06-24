@@ -1,0 +1,189 @@
+/* ============================================================
+   JHARCRAFT GLOBAL MART — GLOBAL DESIGN SYSTEM
+   Colors, Typography, Buttons, Cards, Utilities
+   ============================================================ */
+
+/* --- CSS Custom Properties (Design Tokens) --- */
+:root {
+  /* Colors */
+  --primary:           #8B3A2A;
+  --primary-hover:     #6D2D22;
+  --secondary:         #D4A24C;
+  --bg:                #FBF7F2;
+  --card-bg:           #FFFFFF;
+  --text-dark:         #1E1612;
+  --text-muted:        #4B5563;
+  --border:            #F0E6D8;
+
+  /* Typography */
+  --font-heading: 'Playfair Display', Georgia, serif;
+  --font-body:    'Inter', system-ui, 'Segoe UI', sans-serif;
+
+  /* Shadows */
+  --shadow-sm:    0 1px 2px rgba(0,0,0,0.05);
+  --shadow-md:    0 4px 6px -1px rgba(0,0,0,0.07), 0 2px 4px -1px rgba(0,0,0,0.04);
+  --shadow-lg:    0 10px 15px -3px rgba(0,0,0,0.08), 0 4px 6px -2px rgba(0,0,0,0.05);
+  --shadow-xl:    0 20px 25px -5px rgba(0,0,0,0.10), 0 10px 10px -5px rgba(0,0,0,0.04);
+  --shadow-2xl:   0 25px 50px -12px rgba(0,0,0,0.15);
+  --shadow-card:  0 8px 32px rgba(139,58,42,0.06);
+
+  /* Transitions */
+  --ease:    cubic-bezier(0.4, 0, 0.2, 1);
+  --trans:   all 0.2s var(--ease);
+}
+
+/* --- Base Reset --- */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.625;
+  color: var(--text-dark);
+  background-color: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  margin: 0;
+}
+
+/* --- Override #root (no width restriction, no text-center) --- */
+#root {
+  width: 100%;
+  max-width: 100%;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg);
+  border: none;
+  text-align: unset;
+  margin: 0;
+}
+
+/* --- Typography --- */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  color: var(--text-dark);
+  font-weight: 700;
+  line-height: 1.2;
+  margin: 0;
+}
+
+p {
+  font-family: var(--font-body);
+  margin: 0;
+  line-height: 1.7;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* --- Buttons --- */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background-color: var(--primary);
+  color: #fff;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  padding: 0.75rem 2rem;
+  border-radius: 12px;
+  border: 2px solid var(--primary);
+  cursor: pointer;
+  transition: var(--trans);
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+.btn-primary:hover {
+  background-color: var(--primary-hover);
+  border-color: var(--primary-hover);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-lg);
+}
+.btn-primary:active { transform: scale(0.98); }
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background-color: transparent;
+  color: var(--primary);
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  padding: 0.75rem 2rem;
+  border-radius: 12px;
+  border: 2px solid var(--primary);
+  cursor: pointer;
+  transition: var(--trans);
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+.btn-secondary:hover {
+  background-color: var(--primary);
+  color: #fff;
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-lg);
+}
+.btn-secondary:active { transform: scale(0.98); }
+
+/* --- Cards --- */
+.card {
+  background-color: var(--card-bg);
+  border-radius: 24px;
+  border: 1.5px solid var(--border);
+  box-shadow: var(--shadow-lg);
+  transition: var(--trans);
+  overflow: hidden;
+}
+.card:hover {
+  box-shadow: var(--shadow-2xl);
+  border-color: var(--secondary);
+  transform: translateY(-3px);
+}
+
+/* --- Focus Visible --- */
+*:focus-visible {
+  outline: 2px solid var(--secondary);
+  outline-offset: 2px;
+}
+
+/* --- Inputs --- */
+input, select, textarea {
+  font-family: var(--font-body);
+  color: var(--text-dark);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--secondary) !important;
+  box-shadow: 0 0 0 3px rgba(212, 162, 76, 0.18);
+}
+
+/* --- Scrollbar --- */
+::-webkit-scrollbar       { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--secondary); }
+
+/* --- Micro-animations --- */
+button { transition: var(--trans); }
+button:active { transform: scale(0.98); }
+
+/* --- Utility: gradient background overlay for hero --- */
+.hero-gradient {
+  background:
+    radial-gradient(ellipse at top left,  rgba(212,162,76,0.10) 0%, transparent 55%),
+    radial-gradient(ellipse at bottom right, rgba(139,58,42,0.06) 0%, transparent 55%),
+    #FBF7F2;
+}
